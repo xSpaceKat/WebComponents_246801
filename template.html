@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Componente utilizando HTML Template</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1> Ejemplo de Template </h1>
+
+    <template id="miTemplate">
+        <div class="card">
+            <img src="" alt="">
+            <h2>Título del Componente</h2>
+            <p></p>
+            <button class="btn">Ver más</button>
+        </div>
+    </template>
+
+    <div class="contenedor"></div>
+    
+    <script>
+        const template = document.getElementById('miTemplate');
+        const contenedor = document.querySelector('.contenedor');
+
+        const datos = [
+            {
+                titulo: 'Montañas',
+                parrafo: 'Texto de prueba para montañas',
+                img: 'https://picsum.photos/id/200/150?random=1'
+            },
+            {
+                titulo: 'Playas',
+                parrafo: 'Texto de prueba para playas',
+                img: 'https://picsum.photos/id/200/150?random=2'
+            },
+            {
+                titulo: 'Ciudades',
+                parrafo: 'Texto de prueba para ciudades',
+                img: 'https://picsum.photos/id/200/150?random=3'
+            },
+            {
+                titulo: 'Bosques',
+                parrafo: 'Texto de prueba para bosques',
+                img: 'https://picsum.photos/id/200/150?random=4'
+            },
+            {
+                titulo: 'Desiertos',
+                parrafo: 'Texto de prueba para desiertos',
+                img: 'https://picsum.photos/id/200/150?random=5'
+            },
+        ];
+
+        datos.forEach(item=>{
+            const clone = document.importNode(template.content, true);
+
+            clone.querySelector('h2').textContent = item.titulo;
+            clone.querySelector('p').textContent = item.parrafo;
+            clone.querySelector('img').src = item.img;
+            clone.querySelector('img').setAttribute('alt', item.titulo);
+
+            const button = clone.querySelector('button');
+            button.addEventListener('click', ()=>{
+                alert(`Has hecho click en: ${item.titulo}`);
+            });
+
+            contenedor.appendChild(clone);
+        });
+
+    </script>
+</body>
+</html>
